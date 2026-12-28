@@ -1,0 +1,21 @@
+name: "ast-xray"
+description: "Pure-stdlib Python AST analyzer for cyclomatic complexity, nesting depth, mutable defaults, and Tarjan import cycles."
+author: "Senku.exe"
+
+inputs:
+  args:
+    description: "CLI arguments passed to ast-xray"
+    required: false
+    default: "--help"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Install and run ast-xray
+      shell: bash
+      env:
+        TOOL_ARGS: ${{ inputs.args }}
+      run: |
+        python -m pip install --quiet "${{ github.action_path }}"
+        # shellcheck disable=SC2086
+        ast-xray $TOOL_ARGS
